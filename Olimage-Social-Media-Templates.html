@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olimage Group — Social Media Template Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--black:#080808;--obsidian:#111111;--charcoal:#2E2E2E;--steel:#1a1a1a;--gold:#C7A75B;--gold-bg:rgba(199,167,91,0.07);--green:#1F4D3A;--orange:#C65D1E;--sand:#E9E4D8;--sand-dark:#c8c0ae;--ivory:#F4F0E8;--ivory-dim:#a09a90;--ivory-faint:#3a3530;--fd:'Libre Baskerville',serif;--fa:'Playfair Display',serif;--fb:'Montserrat',sans-serif;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--ivory);font-family:var(--fb);font-weight:300;overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:16px 50px;display:flex;justify-content:space-between;align-items:center;background:rgba(8,8,8,.97);border-bottom:1px solid rgba(199,167,91,.15);backdrop-filter:blur(12px);}
+.nav-logo{font-family:var(--fd);font-size:17px;font-weight:700;color:var(--gold);letter-spacing:3px;}
+.nav-tabs{display:flex;gap:0;list-style:none;}
+.nav-tabs li button{background:none;border:none;border-bottom:2px solid transparent;color:var(--ivory-dim);padding:8px 18px;font-family:var(--fb);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:500;cursor:pointer;transition:all .3s;}
+.nav-tabs li button:hover,.nav-tabs li button.active{color:var(--gold);border-bottom-color:var(--gold);}
+.hero{min-height:42vh;display:flex;flex-direction:column;justify-content:center;padding:120px 60px 50px;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 80% 40%,rgba(31,77,58,.09),transparent 65%);}
+.hero-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(199,167,91,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(199,167,91,.03) 1px,transparent 1px);background-size:80px 80px;}
+.hero-tag{font-size:9px;letter-spacing:6px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;font-weight:600;opacity:0;animation:fadeUp .8s ease .1s forwards;}
+.hero-title{font-family:var(--fd);font-size:clamp(40px,7vw,88px);font-weight:700;line-height:.95;opacity:0;animation:fadeUp .8s ease .3s forwards;}
+.hero-title em{font-style:italic;color:var(--gold);font-weight:400;}
+.hero-rule{width:50px;height:2px;background:var(--gold);margin:28px 0;opacity:0;animation:fadeUp .8s ease .5s forwards;}
+.hero-sub{font-size:13px;line-height:1.9;color:var(--ivory-dim);max-width:500px;opacity:0;animation:fadeUp .8s ease .7s forwards;}
+.filter-bar{padding:0 60px;margin:20px 0 0;display:flex;gap:8px;flex-wrap:wrap;opacity:0;animation:fadeUp .8s ease .9s forwards;}
+.fb{font-family:var(--fb);font-size:9px;letter-spacing:3px;text-transform:uppercase;font-weight:600;padding:9px 18px;border:1px solid rgba(255,255,255,.1);background:none;color:var(--ivory-dim);cursor:pointer;transition:all .3s;}
+.fb:hover,.fb.active{background:var(--gold);border-color:var(--gold);color:var(--black);}
+.sep{width:1px;height:36px;background:rgba(255,255,255,.08);margin:0 4px;align-self:center;}
+.tsec{padding:60px 60px 80px;}
+.slabel{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:16px;}
+.shead{font-family:var(--fd);font-size:clamp(26px,4vw,46px);font-weight:700;line-height:1.05;margin-bottom:36px;}
+.shead em{font-style:italic;color:var(--gold);font-weight:400;}
+.grule{width:100%;height:1px;background:linear-gradient(to right,var(--gold),transparent);margin:0 0 40px;}
+.trule{width:100%;height:1px;background:rgba(255,255,255,.05);margin:0 60px;}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px;}
+.tc{background:var(--obsidian);border:1px solid rgba(255,255,255,.06);overflow:hidden;transition:transform .3s,border-color .3s;}
+.tc:hover{transform:translateY(-4px);border-color:rgba(199,167,91,.25);}
+.tc[data-brand="group"]{--ac:var(--gold);}
+.tc[data-brand="consulting"]{--ac:var(--green);}
+.tc[data-brand="energy"]{--ac:#7ab090;}
+.tc[data-brand="mining"]{--ac:#6a8070;}
+.tc[data-brand="stays"]{--ac:var(--orange);}
+.prev{height:190px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.p-group{background:linear-gradient(135deg,#0a0a0a,#1a1a1a);}
+.p-consulting{background:linear-gradient(135deg,var(--green),#152e23);}
+.p-energy{background:linear-gradient(135deg,var(--charcoal) 40%,var(--green));}
+.p-mining{background:linear-gradient(135deg,#1a1a1a,var(--charcoal));}
+.p-stays{background:linear-gradient(135deg,var(--green),#2a6650);}
+.p-celeb{background:linear-gradient(135deg,#1a0e00,#3a2800);}
+.p-ann{background:linear-gradient(135deg,#0a0e1a,#0e1626);}
+.pi{text-align:center;padding:22px;position:relative;z-index:1;width:100%;}
+.pi-brand{font-size:8px;letter-spacing:4px;text-transform:uppercase;font-weight:600;margin-bottom:10px;opacity:.7;}
+.pi-rule{width:28px;height:1px;margin:8px auto;opacity:.5;}
+.pi-head{font-family:var(--fd);font-size:17px;font-weight:700;line-height:1.2;margin-bottom:8px;}
+.pi-head em{font-style:italic;font-weight:400;}
+.pi-body{font-size:10px;line-height:1.6;opacity:.6;max-width:240px;margin:0 auto;}
+.pi-logo{font-family:var(--fd);font-size:10px;font-weight:700;letter-spacing:3px;margin-top:10px;opacity:.35;}
+.pbadges{position:absolute;top:10px;right:10px;display:flex;gap:3px;}
+.pb{font-size:7px;letter-spacing:1px;text-transform:uppercase;padding:3px 7px;font-weight:700;}
+.pb-li{background:#0077b5;color:#fff;}
+.pb-ig{background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);color:#fff;}
+.pb-tt{background:#000;color:#fff;border:1px solid #333;}
+.tbadge{position:absolute;top:10px;left:10px;font-size:7px;letter-spacing:2px;text-transform:uppercase;padding:3px 8px;background:rgba(0,0,0,.5);color:var(--ivory-dim);border:1px solid rgba(255,255,255,.1);}
+.tc-body{padding:24px;}
+.tc-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.tc-brand{font-size:8px;letter-spacing:4px;text-transform:uppercase;font-weight:700;color:var(--ac);}
+.tc-type{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--ivory-faint);border:1px solid rgba(255,255,255,.07);padding:3px 7px;}
+.tc-title{font-family:var(--fd);font-size:16px;font-weight:700;color:var(--ivory);margin-bottom:6px;line-height:1.2;}
+.tc-desc{font-size:11px;line-height:1.8;color:var(--ivory-dim);margin-bottom:18px;}
+.cbox{background:var(--steel);border-left:2px solid var(--ac);padding:14px 16px;margin-bottom:14px;position:relative;}
+.cbox-label{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--ac);font-weight:600;margin-bottom:8px;}
+.ctext{font-size:11px;line-height:1.85;color:var(--ivory-dim);}
+.ctext .ph{color:var(--gold);font-style:italic;}
+.cbtn{position:absolute;top:10px;right:10px;background:none;border:1px solid rgba(255,255,255,.1);color:var(--ivory-dim);font-size:8px;letter-spacing:2px;text-transform:uppercase;padding:3px 9px;cursor:pointer;font-family:var(--fb);transition:all .3s;}
+.cbtn:hover{background:var(--gold);color:var(--black);border-color:var(--gold);}
+.cbtn.ok{background:var(--green);color:#fff;border-color:var(--green);}
+.htags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;}
+.ht{font-size:9px;color:var(--ac);background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.06);padding:3px 8px;cursor:pointer;transition:all .2s;font-weight:500;}
+.ht:hover{background:var(--ac);color:var(--black);}
+.notes{display:flex;gap:6px;flex-wrap:wrap;}
+.nc{font-size:8px;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border:1px solid rgba(255,255,255,.06);color:var(--ivory-faint);}
+.tc.hidden{display:none;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+footer{padding:40px 60px;border-top:1px solid rgba(255,255,255,.05);background:var(--obsidian);display:flex;justify-content:space-between;align-items:center;}
+.fl{font-family:var(--fd);font-size:17px;font-weight:700;color:var(--gold);letter-spacing:3px;}
+.fn{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--ivory-faint);}
+@media(max-width:768px){nav{padding:14px 20px;}.nav-tabs{display:none;}.hero,.tsec{padding-left:20px;padding-right:20px;}.filter-bar{padding:0 20px;}.tgrid{grid-template-columns:1fr;}footer{flex-direction:column;gap:12px;text-align:center;}.trule{margin:0 20px;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Olimage</div>
+  <ul class="nav-tabs">
+    <li><button class="active" onclick="smoothTo('#social')">Social Posts</button></li>
+    <li><button onclick="smoothTo('#celebrations')">Celebrations</button></li>
+    <li><button onclick="smoothTo('#announcements')">Announcements</button></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg"></div><div class="hero-grid"></div>
+  <p class="hero-tag">Social Media Template Library · All Brands · 2025</p>
+  <h1 class="hero-title">Olimage<br><em>Templates</em></h1>
+  <div class="hero-rule"></div>
+  <p class="hero-sub">Ready-to-use templates for every occasion — with visual previews and copy-ready captions. Filter by brand or category. Click any caption to copy it instantly.</p>
+</div>
+
+<div class="filter-bar">
+  <button class="fb active" onclick="fc('all',this)">All</button>
+  <div class="sep"></div>
+  <button class="fb" onclick="fc('group',this)">Group</button>
+  <button class="fb" onclick="fc('consulting',this)">Consulting</button>
+  <button class="fb" onclick="fc('energy',this)">Energy</button>
+  <button class="fb" onclick="fc('mining',this)">Mining</button>
+  <button class="fb" onclick="fc('stays',this)">Stays</button>
+  <div class="sep"></div>
+  <button class="fb" onclick="fc('celebration',this)">🎉 Celebrations</button>
+  <button class="fb" onclick="fc('announcement',this)">📣 Announcements</button>
+  <div class="sep"></div>
+  <button class="fb" onclick="fc('linkedin',this)">LinkedIn</button>
+  <button class="fb" onclick="fc('instagram',this)">Instagram</button>
+</div>
+
+<!-- ── SOCIAL POSTS ── -->
+<div class="tsec" id="social">
+  <p class="slabel reveal">01 — Social Media Posts</p>
+  <h2 class="shead reveal">Posts for every<br><em>platform & purpose</em></h2>
+  <div class="grule reveal"></div>
+  <div class="tgrid">
+
+    <!-- GROUP: Authority -->
+    <div class="tc reveal" data-brand="group" data-type="social" data-platform="linkedin">
+      <div class="prev p-group">
+        <div class="pbadges"><span class="pb pb-li">LinkedIn</span></div>
+        <div class="tbadge">Authority</div>
+        <div class="pi">
+          <div class="pi-brand" style="color:var(--gold);">Olimage Group</div>
+          <div class="pi-rule" style="background:var(--gold);"></div>
+          <div class="pi-head" style="color:var(--ivory);">The standard<br><em style="color:var(--gold);">others follow</em></div>
+          <div class="pi-body" style="color:var(--ivory-dim);">Insight that shapes industries.</div>
+          <div class="pi-logo" style="color:var(--gold);">OLIMAGE GROUP</div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-meta"><span class="tc-brand">Olimage Group</span><span class="tc-type">Authority Post</span></div>
+        <div class="tc-title">Industry Perspective</div>
+        <p class="tc-desc">Sharp, forward-looking takes on business and industry. For establishing Group thought leadership. 2× per week.</p>
+        <div class="cbox">
+          <div class="cbox-label">LinkedIn Caption</div>
+          <button class="cbtn" onclick="cc(this)">Copy</button>
+          <div class="ctext">Most businesses react to change.<br>The best ones anticipate it.<br><br>At Olimage Group, we've spent years working across <span class="ph">[industry/sector]</span> — and what we consistently see is this: <span class="ph">[sharp insight in 1–2 sentences]</span>.<br><br>The companies that will lead the next decade aren't the loudest. They're the most prepared.<br><br>What are you building for tomorrow?<br><br>#OlimageGroup #Strategy #Leadership #<span class="ph">[Industry]</span></div>
+        </div>
+        <div class="htags"><span class="ht">#OlimageGroup</span><span class="ht">#Strategy</span><span class="ht">#Leadership</span></div>
+        <div class="notes"><span class="nc">2× per week</span><span class="nc">LinkedIn primary</span><span class="nc">150–300 words</span></div>
+      </div>
+    </div>
+
+    <!-- CONSULTING: Sharp Take -->
+    <div class="tc reveal" data-brand="consulting" data-type="social" data-platform="linkedin">
+      <div class="prev p-consulting">
+        <div class="pbadges"><span class="pb pb-li">LinkedIn</span></div>
+        <div class="tbadge">Sharp Take</div>
+        <div class="pi">
+          <div class="pi-brand" style="color:var(--gold);">Olimage Consulting</div>
+          <div class="pi-rule" style="background:var(--gold);"></div>
+          <div class="pi-head" style="color:#fff;">The problem<br><em style="color:var(--gold);">isn't what you think</em></div>
+          <div class="pi-body" style="color:rgba(255,255,255,.55);">Incisive. Precise. Actionable.</div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-meta"><span class="tc-brand">Consulting</span><span class="tc-type">Sharp Take</span></div>
+        <div class="tc-title">The Contrarian Insight</div>
+        <p class="tc-desc">Lead with a bold observation that challenges conventional thinking. Opens a conversation. Earns credibility.</p>
+        <div class="cbox">
+          <div class="cbox-label">LinkedIn Caption</div>
+          <button class="cbtn" onclick="cc(this)">Copy</button>
+          <div class="ctext">Most <span class="ph">[companies/leaders/teams]</span> think their biggest problem is <span class="ph">[common assumption]</span>.<br><br>It isn't.<br><br>The real issue is <span class="ph">[the actual root cause — be specific]</span>.<br><br>We've seen this pattern across <span class="ph">[industry]</span> repeatedly. And the organizations that crack it don't just fix the symptom — they rebuild the system.<br><br>That's the difference between a patch and a transformation.<br><br>What's the real problem in your industry right now?</div>
+        </div>
+        <div class="htags"><span class="ht">#OlimageConsulting</span><span class="ht">#Strategy</span><span class="ht">#BusinessGrowth</span></div>
+        <div class="notes"><span class="nc">2× per week</span><span class="nc">Open with the hook</span><span class="nc">No hedging</span></div>
+      </div>
+    </div>
+
+    <!-- CONSULTING: Framework -->
+    <div class="tc reveal" data-brand="consulting" data-type="social" data-platform="linkedin instagram">
+      <div class="prev p-consulting">
+        <div class="pbadges"><span class="pb pb-li">LinkedIn</span><span class="pb pb-ig">IG</span></div>
+        <div class="tbadge">Carousel</div>
+        <div class="pi">
+          <div class="pi-brand" style="color:var(--gold);">Olimage Consulting</div>
+          <div class="pi-rule" style="background:var(--gold);"></div>
+          <div class="pi-head" style="color:#fff;">The <em style="color:var(--gold);">Framework</em><br>Slide 1 of 7</div>
+          <div class="pi-body" style="color:rgba(255,255,255,.45);">Swipe to learn how we think →</div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-meta"><span class="tc-brand">Consulting</span><span class="tc-type">Carousel</span></div>
+        <div class="tc-title">Thinking Tool / Framework</div>
+        <p class="tc-desc">Share a mental model or decision framework. Content people save, share with their teams, and remember your brand by.</p>
+        <div class="cbox">
+          <div class="cbox-label">Cover Slide Text</div>
+          <button class="cbtn" onclick="cc(this)">Copy</button>
+          <div class="ctext">The <span class="ph">[Name of Framework]</span> that changed how we approach <span class="ph">[problem]</span>.<br><br>Swipe to see how it works →</div>
+        </div>
+        <div class="cbox">
+          <div class="cbox-label">Caption (LinkedIn / Instagram)</div>
+          <button class="cbtn" onclick="cc(this)">Copy</button>
+          <div class="ctext">We don't just advise. We have a system.<br><br>Here's the <span class="ph">[framework name]</span> we use when a client is facing <span class="ph">[situation]</span>:<br><br>→ Step 1: <span class="ph">[action]</span><br>→ Step 2: <span class="ph">[action]</span><br>→ Step 3: <span class="ph">[action]</span><br><br>The goal isn't complexity. It's clarity.<br><br>Save this for the next time you're facing <span class="ph">[problem]</span>.</div>
+        </div>
+        <div class="notes"><span class="nc">Bi-weekly</span><span class="nc">5–8 slides</span><span class="nc">Green background</span></div>
+      </div>
+    </div>
+
+    <!-- ENERGY: Sector Signal -->
+    <div class="tc reveal" data-brand="energy" data-type="social" data-platform="linkedin">
+      <div class="prev p-energy">
+        <div class="pbadges"><span class="pb pb-li">LinkedIn</span></div>
+        <div class="tbadge">Sector Signal</div>
+        <div class="pi">
+          <div class="pi-brand" style="color:#a0d4b0;">Olimage Energy</div>
+          <div class="pi-rule" style="background:#a0d4b0;"></div>
+          <div class="pi-head" style="color:#fff;">The energy shift<br><em style="color:#a0d4b0;">is already here</em></div>
+          <div class="pi-body" style="color:rgba(255,255,255,.45);">Data. Insight. Direction.</div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-meta"><span class="tc-brand">Energy</span><span class="tc-type">Sector Signal</span></div>
+        <div class="tc-title">Industry Perspective Post</div>
+        <p class="tc-desc">Forward-looking takes on energy trends, policy shifts, and what smart businesses are doing about it.</p>
+        <div class="cbox">
+          <div class="cbox-label">LinkedIn Caption</div>
+          <button class="cbtn" onclick="cc(this)">Copy</button>
+          <div class="ctext">The energy sector is shifting faster than most realize.<br><br><span class="ph">[Specific data point — e.g., "Solar adoption in West Africa grew 34% last year."]</span><br><br>What this means for businesses:<br>→ <span class="ph">[Implication 1]</span><br>→ <span class="ph">[Implication 2]</span><br>→ <span class="ph">[Implication 3]</span><br><br>The question isn't whether to adapt. It's how fast.<br><br>At Olimage Energy, we're already building for what comes next.</div>
+        </div>
+        <div class="htags"><span class="ht">#OlimageEnergy</span><span class="ht">#CleanEnergy</span><span class="ht">#Solar</span><span class="ht">#EnergyTransition</span></div>
+        <div class="notes"><span class="nc">2× per week</span><span class="nc">Lead with data</span></div>
+      </div>
+    </div>
+
+    <!-- ENERGY: Solar Product -->
+    <div class="tc reveal" data-brand="energy" data-type="social" data-platform="instagram linkedin">
+      <div class="prev p-energy">
+        <div class="pbadges"><span class="pb pb-ig">IG</span><span class="pb pb-li">LinkedIn</span></div>
+        <div class="tbadge">Solar / Battery</div>
+        <div class="pi">
+          <div class="pi-brand" style="color:#a0d4b0;">Olimage Energy</div>
+          <div class="pi-rule" style="background:#a0d4b0;"></div>
+          <div class="pi-head" style="color:#fff;">Solar installed.<br><em style="color:#a0d4b0;">Power delivered.</em></div>
+          <div class="pi-body" style="color:rgba(255,255,255,.45);">Real systems. Real savings.</div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-meta"><span class="tc-brand">Energy</span><span class="tc-type">Installation Story</span></div>
+        <div class="tc-title">Solar & Battery Story</div>
+        <p class="tc-desc">Show real solar systems and battery storage in action. Before/during/after. Leads with impact — not specs.</p>
+        <div class="cbox">
+          <div class="cbox-label">Instagram / LinkedIn Caption</div>
+          <button class="cbtn" onclick="cc(this)">Copy</button>
+          <div class="ctext"><span class="ph">[Client type — e.g., "A manufacturing facility in Lagos"]</span> was spending <span class="ph">[₦X]</span> on power every month.<br><br>After our solar and battery system was installed:<br>→ <span class="ph">[% reduction in energy costs]</span> lower monthly bills<br>→ <span class="ph">[hours]</span> of uninterrupted backup power<br>→ Zero downtime during grid outages<br><br>This is what energy independence looks like.<br><br>DM us to see what's possible for your business.</div>
+        </div>
+        <div class="htags"><span class="ht">#OlimageEnergy</span><span class="ht">#SolarPower</span><span class="ht">#BatteryStorage</span></div>
+        <div class="notes"><span class="nc">Monthly</span><span class="nc">Real photos only</span><span class="nc">Lead with impact</span></div>
+      </div>
+    </div>
+
+    <!-- MINING: Responsibility -->
+    <div class="tc reveal" data-brand="mining" data-type="social" data-platform="linkedin">
+      <div class="prev p-mining">
+        <div class="pbadges"><span class="pb pb-li">LinkedIn</span></div>
+        <div class="tbadge">Responsibility</div>
+        <div class="pi">
+          <div class="pi-brand" style="color:#6a8070;">Olimage Mining</div>
+          <div class="pi-rule" style="background:#6a8070;"></div>
+          <div class="pi-head" style="color:#fff;">Built from<br><em style="color:#a0c0b0;">the earth up</em></div>
+          <div class="pi-body" style="color:rgba(255,255,255,.35);">Responsibility runs deep.</div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-meta"><span class="tc-brand">Mining</span><span class="tc-type">Responsibility</span></div>
+        <div class="tc-title">Community & Environment</div>
+        <p class="tc-desc">Demonstrates environmental stewardship and community impact. Earns trust from regulators, investors, and communities.</p>
+        <div class="cbox">
+          <div class="cbox-label">LinkedIn Caption</div>
+          <button class="cbtn" onclick="cc(this)">Copy</button>
+          <div class="ctext">What we take from the earth, we give back in progress.<br><br>This <span class="ph">[quarter/year]</span>, Olimage Mining <span class="ph">[specific community or environmental action — e.g., "restored 12 hectares of land at our site" or "supported 200 community members through our skills programme"]</span>.<br><br>Responsible extraction isn't just a policy. It's how we operate — every site, every day.<br><br>#OlimageGroup #OlimageMining #ResponsibleMining #Sustainability</div>
+        </div>
+        <div class="htags"><span class="ht">#OlimageMining</span><span class="ht">#ResponsibleMining</span><span class="ht">#Sustainability</span></div>
+        <div class="notes"><span class="nc">Monthly</span><span class="nc">Site photography</span><span class="nc">Specific data</span></div>
+      </div>
+    </div>
+
+    <!-- STAYS: Atmosphere -->
+    <div class="tc reveal" data-brand="stays" data-type="social" data-platform="instagram">
+      <div class="prev p-stays">
+        <div class="pbadges"><span class="pb pb-ig">Instagram</span></div>
+        <div class="tbadge">Atmosphere</div>
+        <div class="pi">
+          <div class="pi-brand" style="color:var(--sand-dark);">Olimage Stays</div>
+          <div class="pi-rule" style="background:var(--sand-dark);"></div>
+          <div class="pi-head" style="color:var(--sand);font-family:'Playfair Display',serif;">The kind of morning<br><em>you don't want to end.</em></div>
+          <div class="pi-logo" style="color:rgba(233,228,216,.3);font-family:'Playfair Display',serif;">OLIMAGE STAYS</div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-meta"><span class="tc-brand">Stays</span><span class="tc-type">Atmosphere</span></div>
+        <div class="tc-title">Morning / Mood Post</div>
+        <p class="tc-desc">Sells the feeling before the features. Sensory, short, and evocative. 3× per week on Instagram.</p>
+        <div class="cbox">
+          <div class="cbox-label">Instagram Caption (Short)</div>
+          <button class="cbtn" onclick="cc(this)">Copy</button>
+          <div class="ctext">The kind of morning you don't want to end.<br><br>📍 <span class="ph">[Property Name / Location]</span><br><br>Link in bio to book your stay.</div>
+        </div>
+        <div class="cbox">
+          <div class="cbox-label">Instagram Caption (Long)</div>
+          <button class="cbtn" onclick="cc(this)">Copy</button>
+          <div class="ctext"><span class="ph">[Sensory opening — e.g., "Soft light. The smell of fresh coffee. A view that makes you forget what day it is."]</span><br><br>This is what we designed for — not just a place to sleep, but a reason to slow down.<br><br>Every detail at <span class="ph">[Property Name]</span> was chosen with intention. Because when you're here, you deserve more than comfortable. You deserve unforgettable.<br><br>📍 <span class="ph">[Location]</span><br>Link in bio to book.</div>
+        </div>
+        <div class="htags"><span class="ht">#OlimageStays</span><span class="ht">#LuxuryStay</span><span class="ht">#TravelInStyle</span></div>
+        <div class="notes"><span class="nc">3× per week</span><span class="nc">Morning light photos</span></div>
+      </div>
+    </div>
+
+    <!-- STAYS: Guest Review -->
+    <div class="tc reveal" data-brand="stays" data-type="social" data-platform="instagram">
+      <div class="prev p-stays">
+        <div class="pbadges"><span class="pb pb-ig">Instagram</span></div>
+        <div class="tbadge">Social Proof</div>
+        <div class="pi">
+          <div class="pi-brand" style="color:var(--sand-dark);">Olimage Stays</div>
+          <div class="pi-rule" style="background:var(--sand-dark);"></div>
+          <div class="pi-head" style="color:var(--sand);font-family:'Playfair Display',serif;font-size:14px;">"<em>Every detail was perfect.<br>We didn't want to leave.</em>"</div>
+          <div class="pi-body" style="color:rgba(233,228,216,.5);">— Guest · ⭐⭐⭐⭐⭐</div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-meta"><span class="tc-brand">Stays</span><span class="tc-type">Social Proof</span></div>
+        <div class="tc-title">Guest Review Template</div>
+        <p class="tc-desc">Never a plain screenshot. Review is designed as a branded quote — warm, elegant, and on-brand.</p>
+        <div class="cbox">
+          <div class="cbox-label">Instagram Caption</div>
+          <button class="cbtn" onclick="cc(this)">Copy</button>
+          <div class="ctext">"<span class="ph">[Guest review quote — most powerful line, under 20 words]</span>"<br><br>Words like these remind us why every detail matters.<br><br>📍 <span class="ph">[Property Name, Location]</span><br>Book your stay — link in bio.</div>
+        </div>
+        <div class="htags"><span class="ht">#OlimageStays</span><span class="ht">#GuestReview</span><span class="ht">#LuxuryAirbnb</span></div>
+        <div class="notes"><span class="nc">2× per month</span><span class="nc">Designed — not screenshot</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── CELEBRATIONS ── -->
+<div class="trule"></div>
+<div class="tsec" id="celebrations">
+  <p class="slabel reveal">02 — Celebrations & Occasions</p>
+  <h2 class="shead reveal">Marking moments<br><em>the Olimage way</em></h2>
+  <div class="grule reveal"></div>
+  <div class="tgrid">
+
+    <!-- BIRTHDAY -->
+    <div class="tc reveal" data-brand="group" data-type="celebration" data-platform="linkedin instagram">
+      <div class="prev p-celeb">
+        <div class="pbadges"><span class="pb pb-li">LinkedIn</span><span class="pb pb-ig">IG</span></div>
+        <div class="tbadge">🎂 Birthday</div>
+        <div class="pi">
+          <div class="pi-brand" style="color:var(--gold);">All Brands</div>
+          <div class="pi-rule" style="background:var(--gold);"></div>
+          <div class="pi-head" style="color:var(--ivory);">Today we celebrate<br><em style="color:var(--gold);">one of our own.</em></div>
+          <div class="pi-body" style="color:rgba(240,236,228,.4);">Happy Birthday</div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-meta"><span class="tc-brand">All Brands</span><span class="tc-type">🎂 Birthday</span></div>
+        <div class="tc-title">Team Member Birthday</div>
+        <p class="tc-desc">Warm, dignified, personal. Celebrates the individual without losing the Olimage voice. No emojis overload.</p>
+        <div class="cbox">
+          <div class="cbox-label">LinkedIn / Instagram Caption</div>
+          <button class="cbtn" onclick="cc(this)">Copy</button>
+          <div class="ctext">Today, we celebrate <span class="ph">[Name]</span>.<br><br>As <span class="ph">[Role/Title]</span> at <span class="ph">[Olimage Brand]</span>, <span class="ph">[he/she/they]</span> bring<span class="ph">[s]</span> <span class="ph">[one genuine quality — e.g., "a clarity of thinking that makes every room sharper"]</span> to everything we do.<br><br>The Olimage standard exists because of people like <span class="ph">[Name]</span>.<br><br>Wishing you a remarkable year ahead. 🥂<br><br>#OlimageGroup #TeamOlimage #HappyBirthday</div>
+        </div>
+        <div class="cbox">
+          <div class="cbox-label">Short Version (Instagram / Stories)</div>
+          <button class="cbtn" onclick="cc(this)">Copy</button>
+          <div class="ctext">Happy Birthday, <span class="ph">[Name]</span>. 🥂<br><br>The standard we hold is built by people like you.<br>Wishing you everything this year — and more.<br><br>#TeamOlimage</div>
+        </div>
+        <div class="notes"><span class="nc">Use real photo</span><span class="nc">Warm but dignified</span><span class="nc">Max 2 emojis</span></div>
+      </div>
+    </div>
+
+    <!-- WORK ANNIVERSARY -->
+    <div class="tc reveal" data-brand="group" data-type="celebration" data-platform="linkedin">
+      <div class="prev p-celeb">
+        <div class="pbadges"><span class="pb pb-li">LinkedIn</span></div>
+        <div class="tbadge">🏆 Work Anniversary</div>
+        <div class="pi">
+          <div class="pi-brand" style="color:var(--gold);">All Brands</div>
+          <div class="pi-rule" style="background:var(--gold);"></div>
+          <div class="pi-head" style="color:var(--ivory);">Years of<br><em style="color:var(--gold);">excellence.</em></div>
+          <div class="pi-body" style="color:rgba(240,236,228,.4);">Work Anniversary</div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-meta"><span class="tc-brand">All Brands</span><span class="tc-type">🏆 Work Anniversary</span></div>
+        <div class="tc-title">Team Work Anniversary</div>
+        <p class="tc-desc">Acknowledges loyalty and contribution with the weight it deserves. The longer the tenure, the more specific the recognition.</p>
+        <div class="cbox">
+          <div class="cbox-label">LinkedIn Caption</div>
+          <button class="cbtn" onclick="cc(this)">Copy</button>
+          <div class="ctext"><span class="ph">[Number]</span> years.<br><br>That's how long <span class="ph">[Name]</span> has been part of what we're building at <span class="ph">[Olimage Brand]</span>.<br><br>In that time, <span class="ph">[he/she/they]</span> <span class="ph">[specific achievement — e.g., "led our expansion into three new markets" or "has been the calm centre of every project she's touched"]</span>.<br><br>Commitment like this isn't common. We don't take it for granted.<br><br>Thank you, <span class="ph">[Name]</span>. Here's to many more. 🥂<br><br>#OlimageGroup #TeamOlimage #WorkAnniversary</div>
+        </div>
+        <div class="notes"><span class="nc">Be specific</span><span class="nc">Real achievement</span><span class="nc">LinkedIn primary</span></div>
+      </div>
+    </div>
+
+    <!-- COMPANY ANNIVERSARY -->
+    <div class="tc reveal" data-brand="group" data-type="celebration" data-platform="linkedin instagram">
+      <div class="prev p-group">
+        <div class="pbadges"><span class="pb pb-li">LinkedIn</span><span class="pb pb-ig">IG</span></div>
+        <div class="tbadge">🎖 Company Anniversary</div>
+        <div class="pi">
+          <div class="pi-brand" style="color:var(--gold);">Olimage Group</div>
+          <div class="pi-rule" style="background:var(--gold);"></div>
+          <div class="pi-head" style="color:var(--ivory);">We've been building<br><em style="color:var(--gold);">since day one.</em></div>
+          <div class="pi-body" style="color:rgba(240,236,228,.35);">Another year. Stronger standard.</div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-meta"><span class="tc-brand">Olimage Group</span><span class="tc-type">🎖 Anniversary</span></div>
+        <div class="tc-title">Brand / Company Anniversary</div>
+        <p class="tc-desc">Reflective and forward-looking — never boastful. Legacy framing. Always includes what was built, not just how long.</p>
+        <div class="cbox">
+          <div class="cbox-label">LinkedIn / Instagram Caption</div>
+          <button class="cbtn" onclick="cc(this)">Copy</button>
+          <div class="ctext"><span class="ph">[Number]</span> years ago, Olimage <span class="ph">[Group/Consulting/Energy/Mining/Stays]</span> was founded on a simple belief:<br><br><span class="ph">[Core founding belief — e.g., "That businesses deserve strategic partners who actually see what they're dealing with."]</span><br><br>Since then, we've <span class="ph">[key milestone or growth stat]</span>.<br><br>We haven't changed what we stand for. We've only gotten better at standing for it.<br><br>Thank you to every client, partner, and team member who made this possible.<br><br>The next chapter starts now. 🥂</div>
+        </div>
+        <div class="notes"><span class="nc">Annual</span><span class="nc">Reflective tone</span><span class="nc">Include milestone data</span></div>
+      </div>
+    </div>
+
+    <!-- CLIENT WIN -->
+    <div class="tc reveal" data-brand="consulting" data-type="celebration" data-platform="linkedin">
+      <div class="prev p-consulting">
+        <div class="pbadges"><span class="pb pb-li">LinkedIn</span></div>
+        <div class="tbadge">🏅 Client Win</div>
+        <div class="pi">
+          <div class="pi-brand" style="color:var(--gold);">Consulting</div>
+          <div class="pi-rule" style="background:var(--gold);"></div>
+          <div class="pi-head" style="color:#fff;">Results<br><em style="color:var(--gold);">speak louder.</em></div>
+          <div class="pi-body" style="color:rgba(255,255,255,.35);">Another transformation complete.</div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-meta"><span class="tc-brand">Consulting</span><span class="tc-type">🏅 Client Win</span></div>
+        <div class="tc-title">Project / Engagement Win</div>
+        <p class="tc-desc">Celebrates a client outcome without breaking confidentiality. Told as a story, not a press release. The proof that earns trust.</p>
+        <div class="cbox">
+          <div class="cbox-label">LinkedIn Caption</div>
+          <button class="cbtn" onclick="cc(this)">Copy</button>
+          <div class="ctext">A <span class="ph">[industry]</span> organization came to us <span class="ph">[timeframe]</span> ago facing <span class="ph">[challenge — specific but keep client anonymous if needed]</span>.<br><br>Today, they've <span class="ph">[specific outcome — e.g., "reduced operational costs by 28%" or "successfully launched in two new markets"]</span>.<br><br>That outcome didn't happen by accident. It happened because they were willing to ask the harder questions — and act on the answers.<br><br>That's the work we love most.<br><br>#OlimageConsulting #ClientSuccess #StrategicConsulting</div>
+        </div>
+        <div class="notes"><span class="nc">Monthly</span><span class="nc">Specific metrics</span><span class="nc">Story format</span></div>
+      </div>
+    </div>
+
+    <!-- TEAM WIN -->
+    <div class="tc reveal" data-brand="group" data-type="celebration" data-platform="linkedin instagram">
+      <div class="prev p-group">
+        <div class="pbadges"><span class="pb pb-li">LinkedIn</span><span class="pb pb-ig">IG</span></div>
+        <div class="tbadge">💪 Team Win</div>
+        <div class="pi">
+          <div class="pi-brand" style="color:var(--gold);">All Brands</div>
+          <div class="pi-rule" style="background:var(--gold);"></div>
+          <div class="pi-head" style="color:var(--ivory);">This is what<br><em style="color:var(--gold);">a great team does.</em></div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-meta"><span class="tc-brand">All Brands</span><span class="tc-type">💪 Team Win</span></div>
+        <div class="tc-title">Team Achievement</div>
+        <p class="tc-desc">Celebrates a collective achievement — project completion, award, milestone hit. Reinforces culture and attracts talent.</p>
+        <div class="cbox">
+          <div class="cbox-label">LinkedIn / Instagram Caption</div>
+          <button class="cbtn" onclick="cc(this)">Copy</button>
+          <div class="ctext">This team just <span class="ph">[achievement — e.g., "completed our largest project to date" / "hit a milestone we set 18 months ago"]</span>.<br><br>What makes this exceptional isn't just the outcome. It's the way they got there — <span class="ph">[quality that defines how they worked, e.g., "methodical, calm, relentless in the detail"]</span>.<br><br>This is what the Olimage standard looks like in practice.<br><br>Proud doesn't cover it. 🥂<br><br>#TeamOlimage #OlimageGroup #Excellence</div>
+        </div>
+        <div class="notes"><span class="nc">Team photo</span><span class="nc">Specific achievement</span><span class="nc">As needed</span></div>
+      </div>
+    </div>
+
+    <!-- PERSONAL MILESTONES -->
+    <div class="tc reveal" data-brand="group" data-type="celebration" data-platform="instagram linkedin">
+      <div class="prev p-celeb">
+        <div class="pbadges"><span class="pb pb-ig">IG</span><span class="pb pb-li">LinkedIn</span></div>
+        <div class="tbadge">👶 Personal Milestone</div>
+        <div class="pi">
+          <div class="pi-brand" style="color:var(--gold);">All Brands</div>
+          <div class="pi-rule" style="background:var(--gold);"></div>
+          <div class="pi-head" style="color:var(--ivory);">Beyond the boardroom,<br><em style="color:var(--gold);">life grows too.</em></div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-meta"><span class="tc-brand">All Brands</span><span class="tc-type">👶 💍 🎓 Personal</span></div>
+        <div class="tc-title">New Baby · Wedding · Graduation</div>
+        <p class="tc-desc">Humanises the brand. Warm but dignified — not overly casual. Shows Olimage is made of real people who live full lives.</p>
+        <div class="cbox">
+          <div class="cbox-label">New Baby</div>
+          <button class="cbtn" onclick="cc(this)">Copy</button>
+          <div class="ctext">The Olimage family just got bigger. 🍼<br><br>Congratulations to <span class="ph">[Name]</span> on the arrival of <span class="ph">[baby's name / "a beautiful baby boy/girl"]</span>.<br><br>The greatest project of all. Wishing your family every joy. 🥂</div>
+        </div>
+        <div class="cbox">
+          <div class="cbox-label">Wedding</div>
+          <button class="cbtn" onclick="cc(this)">Copy</button>
+          <div class="ctext">Congratulations to <span class="ph">[Name]</span> on this beautiful new chapter. 💍<br><br>You bring the same intention to everything you do — and today is no different.<br><br>Wishing you and <span class="ph">[partner's name]</span> a lifetime of joy. The whole Olimage family is celebrating with you. 🥂</div>
+        </div>
+        <div class="cbox">
+          <div class="cbox-label">Graduation</div>
+          <button class="cbtn" onclick="cc(this)">Copy</button>
+          <div class="ctext">Congratulations, <span class="ph">[Name]</span>. 🎓<br><br><span class="ph">[Degree / qualification]</span> — earned.<br><br>The learning never stops here at Olimage. But today, we celebrate what you've achieved outside these walls. Remarkable. Onwards. 🥂</div>
+        </div>
+        <div class="notes"><span class="nc">Warm tone</span><span class="nc">Keep it brief</span><span class="nc">Photo if shared</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── ANNOUNCEMENTS ── -->
+<div class="trule"></div>
+<div class="tsec" id="announcements">
+  <p class="slabel reveal">03 — Announcements</p>
+  <h2 class="shead reveal">Saying big things<br><em>with calm authority</em></h2>
+  <div class="grule reveal"></div>
+  <div class="tgrid">
+
+    <!-- LAUNCH -->
+    <div class="tc reveal" data-brand="group" data-type="announcement" data-platform="linkedin instagram">
+      <div class="prev p-ann">
+        <div class="pbadges"><span class="pb pb-li">LinkedIn</span><span class="pb pb-ig">IG</span></div>
+        <div class="tbadge">🚀 Launch</div>
+        <div class="pi">
+          <div class="pi-brand" style="color:var(--gold);">All Brands</div>
+          <div class="pi-rule" style="background:var(--gold);"></div>
+          <div class="pi-head" style="color:var(--ivory);">Something new.<br><em style="color:var(--gold);">Built to last.</em></div>
+          <div class="pi-logo" style="color:rgba(199,167,91,.3);">OLIMAGE GROUP</div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-meta"><span class="tc-brand">All Brands</span><span class="tc-type">🚀 Launch</span></div>
+        <div class="tc-title">New Service / Product Launch</div>
+        <p class="tc-desc">Announces something new without hype. Lead with what it means for people — not what it is. Calm confidence always.</p>
+        <div class="cbox">
+          <div class="cbox-label">LinkedIn Caption</div>
+          <button class="cbtn" onclick="cc(this)">Copy</button>
+          <div class="ctext">We've been building this quietly for <span class="ph">[timeframe]</span>.<br><br>Today, we're ready to share it.<br><br>Introducing <span class="ph">[Service/Product Name]</span> — <span class="ph">[one sentence on what it is and who it's for]</span>.<br><br>This exists because <span class="ph">[the problem it solves — told as a real observation, not marketing language]</span>.<br><br>We built it the way we build everything: with precision, without shortcuts.<br><br>Details in the link. Questions? Slide into our DMs.</div>
+        </div>
+        <div class="cbox">
+          <div class="cbox-label">Instagram Caption (Short)</div>
+          <button class="cbtn" onclick="cc(this)">Copy</button>
+          <div class="ctext">Something we've been working on — now ready for the world.<br><br>Introducing <span class="ph">[Name]</span>. <span class="ph">[One-line description.]</span><br><br>Details in bio. 🔗</div>
+        </div>
+        <div class="notes"><span class="nc">No hype words</span><span class="nc">Lead with meaning</span><span class="nc">CTA in bio</span></div>
+      </div>
+    </div>
+
+    <!-- PARTNERSHIP -->
+    <div class="tc reveal" data-brand="group" data-type="announcement" data-platform="linkedin">
+      <div class="prev p-ann">
+        <div class="pbadges"><span class="pb pb-li">LinkedIn</span></div>
+        <div class="tbadge">🤝 Partnership</div>
+        <div class="pi">
+          <div class="pi-brand" style="color:var(--gold);">All Brands</div>
+          <div class="pi-rule" style="background:var(--gold);"></div>
+          <div class="pi-head" style="color:var(--ivory);">The right<br><em style="color:var(--gold);">partnerships matter.</em></div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-meta"><span class="tc-brand">All Brands</span><span class="tc-type">🤝 Partnership</span></div>
+        <div class="tc-title">New Partnership Announcement</div>
+        <p class="tc-desc">Announces a collaboration or strategic alliance. Emphasizes why it matters — shared values over credentials.</p>
+        <div class="cbox">
+          <div class="cbox-label">LinkedIn Caption</div>
+          <button class="cbtn" onclick="cc(this)">Copy</button>
+          <div class="ctext">We don't enter partnerships lightly.<br><br>Today, we're announcing our collaboration with <span class="ph">[Partner Name]</span> — <span class="ph">[one sentence on who they are]</span>.<br><br>Together, we'll <span class="ph">[specific thing this partnership enables]</span>.<br><br>What drew us to <span class="ph">[Partner]</span> wasn't just capability. It was alignment — on standards, on values, on what excellence actually looks like.<br><br>More to come. Watch this space.<br><br>#OlimageGroup #Partnership #<span class="ph">[Industry]</span></div>
+        </div>
+        <div class="notes"><span class="nc">LinkedIn first</span><span class="nc">Tag partner</span><span class="nc">Values-led framing</span></div>
+      </div>
+    </div>
+
+    <!-- NEW HIRE -->
+    <div class="tc reveal" data-brand="group" data-type="announcement" data-platform="linkedin">
+      <div class="prev p-group">
+        <div class="pbadges"><span class="pb pb-li">LinkedIn</span></div>
+        <div class="tbadge">👋 New Hire</div>
+        <div class="pi">
+          <div class="pi-brand" style="color:var(--gold);">All Brands</div>
+          <div class="pi-rule" style="background:var(--gold);"></div>
+          <div class="pi-head" style="color:var(--ivory);">The standard<br><em style="color:var(--gold);">just got stronger.</em></div>
+          <div class="pi-body" style="color:rgba(240,236,228,.35);">Welcome to the team.</div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-meta"><span class="tc-brand">All Brands</span><span class="tc-type">👋 New Hire</span></div>
+        <div class="tc-title">New Team Member Welcome</div>
+        <p class="tc-desc">Welcomes a new hire with precision — specific, genuine, brand-consistent. Never generic.</p>
+        <div class="cbox">
+          <div class="cbox-label">LinkedIn Caption</div>
+          <button class="cbtn" onclick="cc(this)">Copy</button>
+          <div class="ctext">We're intentional about who joins this team.<br><br>Today we welcome <span class="ph">[Name]</span> as our new <span class="ph">[Job Title]</span> at <span class="ph">[Olimage Brand]</span>.<br><br><span class="ph">[Name]</span> brings <span class="ph">[specific experience — e.g., "over 10 years leading energy projects across Sub-Saharan Africa"]</span> — and the kind of thinking that makes teams better.<br><br>We're glad you're here, <span class="ph">[Name]</span>. The work starts now.<br><br>#OlimageGroup #TeamOlimage #NewHire</div>
+        </div>
+        <div class="notes"><span class="nc">LinkedIn primary</span><span class="nc">Professional photo</span><span class="nc">Tag new hire</span></div>
+      </div>
+    </div>
+
+    <!-- MILESTONE -->
+    <div class="tc reveal" data-brand="group" data-type="announcement" data-platform="linkedin instagram">
+      <div class="prev p-group">
+        <div class="pbadges"><span class="pb pb-li">LinkedIn</span><span class="pb pb-ig">IG</span></div>
+        <div class="tbadge">📈 Milestone</div>
+        <div class="pi">
+          <div class="pi-brand" style="color:var(--gold);">All Brands</div>
+          <div class="pi-rule" style="background:var(--gold);"></div>
+          <div class="pi-head" style="color:var(--ivory);">A number that<br><em style="color:var(--gold);">means something.</em></div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-meta"><span class="tc-brand">All Brands</span><span class="tc-type">📈 Milestone</span></div>
+        <div class="tc-title">Milestone / Achievement</div>
+        <p class="tc-desc">Never just post a number. Always tell what it means in human terms. The meaning is the message.</p>
+        <div class="cbox">
+          <div class="cbox-label">LinkedIn / Instagram Caption</div>
+          <button class="cbtn" onclick="cc(this)">Copy</button>
+          <div class="ctext"><span class="ph">[Milestone — e.g., "100 clients served." / "10 solar systems installed this quarter." / "₦1B in value delivered."]</span><br><br>Numbers mean nothing without context.<br><br>Here's what <span class="ph">[that number]</span> actually represents: <span class="ph">[what it means in human terms — e.g., "10 businesses that no longer rely on the grid." or "100 organizations that made a hard decision and came out stronger."]</span><br><br>That's what we're building.<br><br>#OlimageGroup #<span class="ph">[Brand]</span> #Milestone</div>
+        </div>
+        <div class="notes"><span class="nc">Lead with meaning</span><span class="nc">Not just the number</span><span class="nc">As achieved</span></div>
+      </div>
+    </div>
+
+    <!-- STAYS: NEW PROPERTY -->
+    <div class="tc reveal" data-brand="stays" data-type="announcement" data-platform="instagram linkedin">
+      <div class="prev p-stays">
+        <div class="pbadges"><span class="pb pb-ig">IG</span><span class="pb pb-li">LinkedIn</span></div>
+        <div class="tbadge">🏡 New Property</div>
+        <div class="pi">
+          <div class="pi-brand" style="color:var(--sand-dark);">Olimage Stays</div>
+          <div class="pi-rule" style="background:var(--sand-dark);"></div>
+          <div class="pi-head" style="color:var(--sand);font-family:'Playfair Display',serif;">A new space.<br><em>Curated for you.</em></div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-meta"><span class="tc-brand">Stays</span><span class="tc-type">🏡 New Property</span></div>
+        <div class="tc-title">New Listing Announcement</div>
+        <p class="tc-desc">Introduces a new property with atmosphere — not a spec sheet. Make people feel it before they see the price.</p>
+        <div class="cbox">
+          <div class="cbox-label">Instagram Caption</div>
+          <button class="cbtn" onclick="cc(this)">Copy</button>
+          <div class="ctext">A new space. Just opened.<br><br><span class="ph">[Property Name]</span> in <span class="ph">[Location]</span>.<br><br><span class="ph">[2–3 sensory lines — e.g., "High ceilings. Morning light that fills every room. A terrace designed for evenings you'll remember."]</span><br><br>Every detail — chosen. Every corner — considered.<br><br>Now accepting bookings. Link in bio. 🔗</div>
+        </div>
+        <div class="htags"><span class="ht">#OlimageStays</span><span class="ht">#NewListing</span><span class="ht">#LuxuryStay</span></div>
+        <div class="notes"><span class="nc">Lead with atmosphere</span><span class="nc">Professional photos</span></div>
+      </div>
+    </div>
+
+    <!-- ENERGY: PROJECT COMPLETION -->
+    <div class="tc reveal" data-brand="energy" data-type="announcement" data-platform="linkedin instagram">
+      <div class="prev p-energy">
+        <div class="pbadges"><span class="pb pb-li">LinkedIn</span><span class="pb pb-ig">IG</span></div>
+        <div class="tbadge">✅ Project Complete</div>
+        <div class="pi">
+          <div class="pi-brand" style="color:#a0d4b0;">Olimage Energy</div>
+          <div class="pi-rule" style="background:#a0d4b0;"></div>
+          <div class="pi-head" style="color:#fff;">Installed.<br><em style="color:#a0d4b0;">Live. Delivering.</em></div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-meta"><span class="tc-brand">Energy</span><span class="tc-type">✅ Project Complete</span></div>
+        <div class="tc-title">Solar / Battery Project Completion</div>
+        <p class="tc-desc">Announces a completed installation with real numbers. Builds credibility with investors and attracts business clients.</p>
+        <div class="cbox">
+          <div class="cbox-label">LinkedIn Caption</div>
+          <button class="cbtn" onclick="cc(this)">Copy</button>
+          <div class="ctext">Complete. Live. Delivering results.<br><br>Olimage Energy has successfully installed a <span class="ph">[size — e.g., "50kW solar array and 100kWh battery storage system"]</span> at <span class="ph">[client type/location]</span>.<br><br>What this means for them:<br>→ <span class="ph">[Stat 1 — e.g., "Estimated ₦4.2M in annual energy savings"]</span><br>→ <span class="ph">[Stat 2 — e.g., "8 hours of backup power during grid outages"]</span><br>→ <span class="ph">[Stat 3 — e.g., "Zero carbon emissions from their energy source"]</span><br><br>This is what energy independence looks like. Project by project.<br><br>#OlimageEnergy #Solar #BatteryStorage #CleanEnergy</div>
+        </div>
+        <div class="notes"><span class="nc">Real site photos</span><span class="nc">Specific metrics</span><span class="nc">Monthly</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="fl">Olimage Group</div>
+  <p class="fn">Social Media Template Library · All Brands · 2025</p>
+</footer>
+
+<script>
+const reveals=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visible');io.unobserve(en.target);}});},{threshold:.07});
+reveals.forEach(el=>io.observe(el));
+
+function fc(f,btn){
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.tc').forEach(c=>{
+    if(f==='all'){c.classList.remove('hidden');return;}
+    const b=c.dataset.brand||'',t=c.dataset.type||'',p=c.dataset.platform||'';
+    const m=b===f||t===f||(f==='celebration'&&t==='celebration')||(f==='announcement'&&t==='announcement')||(f==='linkedin'&&p.includes('linkedin'))||(f==='instagram'&&p.includes('instagram'));
+    c.classList.toggle('hidden',!m);
+  });
+}
+
+function cc(btn){
+  const box=btn.closest('.cbox');
+  const txt=box.querySelector('.ctext').innerText;
+  navigator.clipboard.writeText(txt).then(()=>{
+    btn.textContent='Copied ✓';btn.classList.add('ok');
+    setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('ok');},2000);
+  });
+}
+
+function smoothTo(id){document.querySelector(id).scrollIntoView({behavior:'smooth'});}
+</script>
+</body>
+</html>
